@@ -1,0 +1,16 @@
+# Fine-tune config for CWRU dataset
+dataset_dirs:
+  - ../processed/CWRU
+
+num_epochs:       50
+batch_size:       32
+num_workers:      2
+train_ratio:      0.8
+freeze_encoder:   false      # full fine-tune (encoder + head)
+
+optimizer:        AdamW
+learning_rate:    1.0e-4
+weight_decay:     1.0e-4
+beta1:            0.9
+beta2:            0.999
+scheduler:        Cosine

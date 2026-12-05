@@ -1,0 +1,40 @@
+# PhysFD pretraining config
+# patch_len=32  num_patches=32  → context 1024 points = 100ms
+
+# ── model architecture ─────────────────────────────────────────────────────────
+patch_len:        32
+time_layers:      6
+d_model:          168
+n_heads:          8
+d_ff:             672        # = 4×d_model
+norm:             BatchNorm
+attn_dropout:     0.0
+dropout:          0.1
+act:              gelu
+pre_norm:         false
+time_project_bias: true
+embed_dim:        168        # contrastive projection dimension (= d_model)
+freeze_layers:    4          # DistilBERT layers to freeze
+
+# ── contrastive learning ───────────────────────────────────────────────────────
+temp:       0.07
+momentum:   0.995
+queue_size: 65536
+alpha:      0.4              # soft-label weight for momentum distillation
+
+# ── training ───────────────────────────────────────────────────────────────────
+num_epochs:   50
+save_epochs:  5
+batch_size:   256
+num_workers:  4
+shuffle:      true
+time_mask_ratio: 0.30
+mtm_weight:      0.5      # lambda in L = L_ALIGN + lambda*L_MTM (paper Eq. (14))
+use_contrastive: true     # false = MTM-only ablation (disables formula encoder + contrastive losses)
+
+optimizer:      AdamW
+learning_rate:  2.0e-4       # scale LR with batch: 64→256 = ×4, sqrt rule → ×2
+weight_decay:   1.0e-4
+beta1:          0.9
+beta2:          0.999
+scheduler:      OneCycle
