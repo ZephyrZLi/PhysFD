@@ -13,9 +13,9 @@
   <img src="https://img.shields.io/badge/PyTorch-2.3.0-ee4c2c?logo=pytorch&logoColor=white" alt="PyTorch"/>
 </p>
 
-This is the official repository for the AAAI 2027 paper "PhysFD: Synthesizing Signals from Physics for Fault Diagnosis Foundation Models". It presents a physics-driven synthetic pre-training framework for rotating-machinery fault diagnosis foundation models.
+This is the official repository for the AAAI 2027 paper "PhysFD: Synthesizing Signals from Physics for Fault Diagnosis Foundation Models." We present a physics-driven synthetic pre-training framework for rotating-machinery fault diagnosis foundation models.
 
-Real-world fault data suffers from extreme dataset imbalance, incomplete coverage of the physical condition space, and low scalability due to destructive acquisition. PhysFD instead synthesizes fault signals directly from bearing and gear fault mechanisms, pairs each signal with its generating physics formula, and pre-trains via cross-modal alignment between signals and formulas, using no real-world data.
+Real-world fault data suffers from extreme dataset imbalance, incomplete coverage of the physical condition space, and low scalability due to destructive acquisition. Instead, PhysFD synthesizes fault signals directly from bearing and gear fault mechanisms, pairs each signal with its generating physics formula, and pre-trains via cross-modal alignment between signals and formulas, without using any real-world data.
 
 <p align="center">
   <img src="assets/PhysFD.png" alt="PhysFD Overview" width="820"/>
@@ -30,28 +30,10 @@ The repository is organized as a staged pipeline:
 ## Project Structure
 
 `data_generation/`
-Synthesizes the pre-training corpus (paper Sec. 3.1–3.4, Appendices A–C). The physics-driven prior in `data_generation/prior/` is split by component:
-
-| Module | Paper |
-|---|---|
-| `condition_space.py` | Physical condition space Θ = Θ_kin × Θ_struct × Θ_dam × Θ_meas (Eq. (11), Appendix B) |
-| `bearing.py` | Bearing signal model (Eqs. (1)–(8)) |
-| `gear.py` | Gear signal model (Eqs. (9)–(10)) |
-| `response.py` | Structural impulse response h(t) and impulse superposition (Appendix A) |
-| `perturbation.py` | Residual, Cyclic, and Drift perturbations (Sec. 3.4, Appendix C) |
-| `measurement.py` | Colored noise, background vibration, and SNR (Appendix A) |
-| `healthy.py` | Healthy condition |
-| `formula.py` | Formula string paired with each signal |
-| `generator.py` | `SignalGenerator`: one call = one sampled physical state, one signal |
+Synthesizes the pre-training signal–formula corpus from the physics-driven prior in `data_generation/prior/` (Sec. 3.1–3.4, Appendices A–C).
 
 `model_pretrain/`
-Contains the signal and formula encoders, signal–formula alignment pre-training (Sec. 3.5, Appendix D), and few-shot fine-tuning on downstream datasets (Sec. 4, Appendix E).
-
-## Recommended Reading Order
-
-1. This README for the overall pipeline.
-2. [data_generation/README.md](data_generation/README.md) to generate the synthetic corpus.
-3. [model_pretrain/README.md](model_pretrain/README.md) to pre-train and fine-tune.
+Contains the signal and formula encoders, signal–formula alignment pre-training (Sec. 3.5, Appendix D), and few-shot fine-tuning (Sec. 4, Appendix E).
 
 ## Setup
 
@@ -89,25 +71,6 @@ python finetune.py --pretrain_ckpt checkpoints/pretrain/pretrain_best.pt \
 ```
 
 Real-world datasets are expected under `processed/<dataset_name>/` at the repository root; see [model_pretrain/README.md](model_pretrain/README.md#data-preparation).
-
-## Results
-
-Across few-shot evaluations on 20 real-world datasets, PhysFD outperforms the strongest baseline by an average of 17.2% in accuracy and 19.0% in F1 score.
-
-<p align="center">
-  <img src="assets/main_results.png" alt="PhysFD main results across 20 real-world datasets" width="900"/>
-</p>
-
-## Acknowledgement
-
-We appreciate the following works.
-
-- Wang et al., "Mitigating Data Scarcity in Time Series Analysis: A Foundation Model with
-  Series-Symbol Data Generation" (SymTime, [arXiv:2502.15466](https://arxiv.org/abs/2502.15466))
-- Xie et al., "CauKer: Classification Time Series Foundation Models Can Be Pretrained on
-  Synthetic Data" ([arXiv:2508.02879](https://arxiv.org/abs/2508.02879))
-
-[Gemini](https://gemini.google.com/) and [Claude Code](https://claude.com/product/claude-code) were used to design and generate the PhysFD logo.
 
 ## Citation
 
