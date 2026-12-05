@@ -120,3 +120,7 @@ If you find this work useful, please consider citing:
   year={2027}
 }
 ```
+
+## License
+
+This project is released under the [MIT License](LICENSE).
