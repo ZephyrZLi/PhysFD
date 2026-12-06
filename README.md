@@ -30,10 +30,17 @@ The repository is organized as a staged pipeline:
 ## Project Structure
 
 `data_generation/`
-Synthesizes the pre-training signal–formula corpus from the physics-driven prior in `data_generation/prior/` (Sec. 3.1–3.4, Appendices A–C).
+Generates the pre-training signal–formula corpus. It contains two parts:
+
+- `data_generation/prior/`: the physics-driven prior, covering bearing and gear fault models, the physical condition space, stochastic perturbations, and the measurement process.
+- `data_generation/generate_corpus.py`: samples signals with their paired formulas and writes the pre-training corpus.
 
 `model_pretrain/`
-Contains the signal and formula encoders, signal–formula alignment pre-training (Sec. 3.5, Appendix D), and few-shot fine-tuning (Sec. 4, Appendix E).
+Contains model configs, pre-training code, and few-shot evaluation code. It contains:
+
+- `model_pretrain/layers/`, `model_pretrain/models/`: the signal encoder, formula encoder, and pre-training / fine-tuning models.
+- `model_pretrain/pretrain.py`: signal–formula alignment pre-training.
+- `model_pretrain/finetune.py`: few-shot fine-tuning on real-world datasets.
 
 ## Setup
 

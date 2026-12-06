@@ -9,7 +9,7 @@ model_pretrain/
 ├── pretrain.py                 # pre-training entry point
 ├── finetune.py                 # few-shot fine-tuning entry point
 ├── configs/
-│   ├── pretrain.yaml           # architecture + pre-training hyperparameters (Appendix D)
+│   ├── pretrain.yaml           # architecture + pre-training hyperparameters
 │   └── finetune_cwru.yaml      # example downstream config
 ├── data_provider/
 │   ├── pretrain_dataset.py     # loads the packed synthetic corpus
@@ -58,7 +58,7 @@ model_pretrain/
 
 As a concrete example, **CWRU** is available from the [Case Western Reserve University Bearing Data Center](https://engineering.case.edu/bearingdatacenter/welcome) ([data download page](https://engineering.case.edu/bearingdatacenter/download-data-file)). After preprocessing, place the resulting `.npy` files under `processed/CWRU/`; `configs/finetune_cwru.yaml` already points to this location.
 
-The 20 real-world evaluation datasets, with their sampling rates, fault types, and operating conditions, are described in the paper's Appendix E.
+The 20 real-world evaluation datasets, with their sampling rates, fault types, and operating conditions, are described in the paper.
 
 ## Few-shot Fine-tuning
 
